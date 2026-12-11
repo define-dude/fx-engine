@@ -12,16 +12,15 @@ class FX {
         int wHeight;
         int wWidth;
         const char* title;
-    private:
         SDL_Window* window = SDL_CreateWindow(this->title, this->wWidth, this->wHeight, 0);
         SDL_Renderer* renderer = SDL_CreateRenderer(window, "renderer");
         SDL_Event event;
-    void Init(int h, int w, const char* title){
-        SDL_Init(SDL_INIT_VIDEO);
-        this->wHeight = h;
-        this->wWidth = w;
-        this->title = title;
-        this->window = SDL_CreateWindow(this->title, this->wWidth, this->wHeight, 0);
-        this->renderer = SDL_CreateRenderer(window, "renderer");
-    }
+        FX(int h, int w, const char* title){
+            SDL_Init(SDL_INIT_VIDEO);
+            this->wHeight = h;
+            this->wWidth = w;
+            this->title = title;
+            this->window = SDL_CreateWindow(this->title, this->wWidth, this->wHeight, 0);
+            this->renderer = SDL_CreateRenderer(window, "renderer");
+        }
 };

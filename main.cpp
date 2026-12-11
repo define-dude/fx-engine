@@ -1,9 +1,14 @@
 #include <iostream>
-#include "engine/FX.h"
+#include "./engine/FX_wind.h"
 
-int main(){
+void update()
+{
+    std::cout << "something is very gay\n";
+}
 
-    std::cout << FX_TEST << "\n";
-
-    return 0;
+int main()
+{
+    fxWindow myGame(800, 600, "Miau");
+    myGame.newWindow();
+    myGame.update(update);
 }
