@@ -4,23 +4,33 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include "FX_wind.h"
 
-std::string FX_TEST = "test";
-
-class FX {
+class Color {
     public:
-        int wHeight;
-        int wWidth;
-        const char* title;
-        SDL_Window* window = SDL_CreateWindow(this->title, this->wWidth, this->wHeight, 0);
-        SDL_Renderer* renderer = SDL_CreateRenderer(window, "renderer");
-        SDL_Event event;
-        FX(int h, int w, const char* title){
-            SDL_Init(SDL_INIT_VIDEO);
-            this->wHeight = h;
-            this->wWidth = w;
-            this->title = title;
-            this->window = SDL_CreateWindow(this->title, this->wWidth, this->wHeight, 0);
-            this->renderer = SDL_CreateRenderer(window, "renderer");
-        }
+        int red;
+        int green;
+        int blue;
+        int alpha = 255;
+};
+
+class Box {
+    public:
+        float x;
+        float y;
+        float width;
+        float height;
+        Color color;
+};
+class fxRenderer {
+    private:
+        SDL_Renderer* ren = nullptr;
+    fxRenderer(fxWindow win);
+    void DrawBoxOutline(float x, float y, float width, float height, Color color);
+    void DrawBoxOutlineB(Box B);
+    void FillBox(float x, float y, float width, float height, Color color);
+    void FillBoxB(Box B);
+    void Clear();
+
+    
 };
